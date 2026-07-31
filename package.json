@@ -1,0 +1,65 @@
+{
+  "name": "kuro-desktop-pet",
+  "version": "1.0.0",
+  "description": "A procedural 3D desktop companion with continuous motion and contextual interactions.",
+  "main": "src/main/main.cjs",
+  "author": "zoujiapeng",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build-renderer.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run test && npm run build",
+    "dist:win": "node scripts/dist-win.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.1"
+  },
+  "build": {
+    "appId": "com.zoujiapeng.kurodesk",
+    "productName": "Kuro Desk",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "src/preload/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Kuro-Desk-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kuro Desk"
+    }
+  },
+  "type": "module"
+}
