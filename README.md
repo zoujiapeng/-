@@ -80,7 +80,10 @@ src/
    ├─ index.html
    ├─ styles.css
    ├─ pet/
-   │  ├─ PetCreature.js        程序化模型、实时骨架、材质、毛发和动态
+   │  ├─ PetCreature.js        角色入口与模块装配
+   │  ├─ PetCreatureRig.js     程序化模型、PBR 材质、毛发和命中区
+   │  ├─ PetCreatureRuntime.js 连续姿态、注视、眨眼、拖动惯性与尾巴
+   │  ├─ PetCreatureSupport.js 几何、阴影与毛发生成工具
    │  ├─ BehaviorBrain.js      Utility AI、情绪、记忆、冷却与自主行为
    │  ├─ actions.js            可组合动作配方
    │  ├─ Spring.js             连续阻尼弹簧
