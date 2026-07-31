@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" />
+  <title>Kuro Desk</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="stage" aria-label="Kuro desktop companion">
+    <canvas id="pet-canvas"></canvas>
+    <div id="radial-menu" class="radial-menu" aria-hidden="true"></div>
+    <section id="settings-panel" class="settings-panel" aria-hidden="true">
+      <header>
+        <div>
+          <small>DESKTOP COMPANION</small>
+          <h1>Kuro</h1>
+        </div>
+        <button id="settings-close" type="button" aria-label="关闭设置">×</button>
+      </header>
+      <label class="setting-row">
+        <span><b>尺寸</b><small>角色在窗口中的大小</small></span>
+        <input id="setting-scale" type="range" min="0.7" max="1.35" step="0.01" />
+      </label>
+      <label class="setting-row">
+        <span><b>动作速度</b><small>动作节奏和反应速度</small></span>
+        <input id="setting-motion" type="range" min="0.45" max="1.5" step="0.01" />
+      </label>
+      <label class="setting-toggle"><span><b>自动散步</b><small>偶尔在当前屏幕底部移动</small></span><input id="setting-wander" type="checkbox" /><i></i></label>
+      <label class="setting-toggle"><span><b>低动态模式</b><small>减少旋转、跳跃和快速移动</small></span><input id="setting-reduced" type="checkbox" /><i></i></label>
+      <label class="setting-toggle"><span><b>程序化声音</b><small>不使用音频文件，实时合成轻微反馈音</small></span><input id="setting-sound" type="checkbox" /><i></i></label>
+      <label class="setting-toggle"><span><b>始终置顶</b><small>保持在普通窗口上方</small></span><input id="setting-top" type="checkbox" /><i></i></label>
+      <label class="setting-toggle"><span><b>开机启动</b><small>登录 Windows 后自动启动</small></span><input id="setting-startup" type="checkbox" /><i></i></label>
+      <footer>
+        <button id="reset-position" type="button">回到右下角</button>
+        <span id="version-label">Kuro Desk</span>
+      </footer>
+    </section>
+    <div id="hint" class="hint">单击、双击、右键或拖动 Kuro</div>
+  </main>
+  <script src="./renderer.js"></script>
+</body>
+</html>

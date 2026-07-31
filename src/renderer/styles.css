@@ -1,0 +1,158 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --glass: rgba(20, 24, 27, 0.86);
+  --line: rgba(226, 235, 236, 0.13);
+  --text: rgba(245, 248, 247, 0.94);
+  --muted: rgba(223, 232, 232, 0.54);
+  --accent: #9ce9ee;
+}
+
+* { box-sizing: border-box; }
+html, body, #stage { width: 100%; height: 100%; margin: 0; overflow: hidden; background: transparent; }
+body { user-select: none; -webkit-user-select: none; }
+button, input { font: inherit; }
+
+#stage { position: relative; isolation: isolate; }
+#pet-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 12px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 999px;
+  background: rgba(11,14,16,.64);
+  backdrop-filter: blur(14px) saturate(110%);
+  color: rgba(244,247,247,.64);
+  font-size: 11px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  animation: hint-in 4.6s ease 1.1s both;
+}
+@keyframes hint-in {
+  0% { opacity: 0; translate: -50% 10px; }
+  16%, 72% { opacity: 1; translate: -50% 0; }
+  100% { opacity: 0; translate: -50% -4px; }
+}
+
+.radial-menu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.72);
+  transition: opacity 150ms ease, transform 220ms cubic-bezier(.2,.9,.2,1.15);
+}
+.radial-menu.is-open { opacity: 1; transform: scale(1); pointer-events: auto; }
+.radial-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  translate: calc(var(--x) - 29px) calc(var(--y) - 29px);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(39,45,49,.9), rgba(15,18,21,.88));
+  box-shadow: 0 12px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  color: var(--text);
+  backdrop-filter: blur(20px) saturate(120%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: transform 130ms ease, border-color 130ms ease, background 130ms ease;
+}
+.radial-item:hover { transform: scale(1.08); border-color: rgba(156,233,238,.46); background: linear-gradient(145deg, rgba(50,58,62,.96), rgba(17,22,24,.94)); }
+.radial-item:active { transform: scale(.96); }
+.radial-glyph { font-size: 19px; line-height: 1; translate: 0 -4px; color: rgba(224,246,247,.95); }
+.radial-label { position: absolute; bottom: 7px; font-size: 9px; letter-spacing: .08em; color: rgba(236,241,241,.58); }
+.radial-center {
+  position: absolute;
+  left: -28px;
+  top: -28px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(156,233,238,.2);
+  background: rgba(13,17,19,.86);
+  box-shadow: inset 0 0 28px rgba(108,219,226,.06), 0 10px 28px rgba(0,0,0,.28);
+  color: rgba(196,240,242,.72);
+  font-size: 9px;
+  letter-spacing: .2em;
+  padding-left: .2em;
+  backdrop-filter: blur(18px);
+}
+
+.settings-panel {
+  position: absolute;
+  z-index: 40;
+  right: 18px;
+  top: 18px;
+  width: 318px;
+  max-height: calc(100% - 36px);
+  overflow: auto;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(115,222,230,.1), transparent 32%),
+    linear-gradient(160deg, rgba(31,36,39,.94), rgba(13,16,18,.91));
+  box-shadow: 0 22px 60px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter: blur(28px) saturate(122%);
+  color: var(--text);
+  opacity: 0;
+  transform: translateX(20px) scale(.98);
+  pointer-events: none;
+  transition: opacity 170ms ease, transform 220ms cubic-bezier(.2,.9,.2,1);
+}
+.settings-panel.is-open { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
+.settings-panel header { display: flex; align-items: start; justify-content: space-between; margin-bottom: 12px; }
+.settings-panel header small { color: rgba(156,233,238,.56); font-size: 8px; letter-spacing: .18em; }
+.settings-panel h1 { margin: 3px 0 0; font-size: 25px; font-weight: 560; letter-spacing: -.035em; }
+.settings-panel header button {
+  width: 31px; height: 31px; border: 1px solid var(--line); border-radius: 11px;
+  background: rgba(255,255,255,.035); color: rgba(255,255,255,.58); cursor: pointer;
+}
+.settings-panel header button:hover { color: white; border-color: rgba(255,255,255,.24); }
+.setting-row, .setting-toggle {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.setting-row span, .setting-toggle span { min-width: 0; display: grid; gap: 3px; }
+.setting-row b, .setting-toggle b { font-size: 12px; font-weight: 560; }
+.setting-row small, .setting-toggle small { color: var(--muted); font-size: 9px; line-height: 1.35; }
+.setting-row input[type="range"] { width: 100px; accent-color: var(--accent); }
+.setting-toggle { position: relative; cursor: pointer; }
+.setting-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.setting-toggle i {
+  width: 35px; height: 20px; flex: 0 0 auto; border-radius: 999px;
+  background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.09); position: relative;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.setting-toggle i::after {
+  content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  left: 2px; top: 2px; background: rgba(236,241,241,.68); transition: translate 180ms cubic-bezier(.2,.8,.2,1), background 150ms ease;
+}
+.setting-toggle input:checked + i { background: rgba(99,210,219,.28); border-color: rgba(156,233,238,.34); }
+.setting-toggle input:checked + i::after { translate: 15px 0; background: #d8fbfc; }
+.settings-panel footer { border-top: 1px solid rgba(255,255,255,.07); padding-top: 13px; margin-top: 4px; display: flex; align-items: center; justify-content: space-between; }
+.settings-panel footer button { border: 1px solid rgba(255,255,255,.1); border-radius: 11px; padding: 8px 10px; background: rgba(255,255,255,.045); color: rgba(248,250,250,.76); cursor: pointer; font-size: 10px; }
+.settings-panel footer button:hover { border-color: rgba(156,233,238,.3); color: white; }
+#version-label { color: rgba(255,255,255,.32); font-size: 9px; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { border-radius: 10px; background: rgba(255,255,255,.13); }
